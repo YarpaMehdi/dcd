@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doncaster Community Development | Supporting Our Community</title>
+  <meta name="description"
+    content="Doncaster Community Development — a 100% volunteer-driven charity supporting funeral services, defibrillator projects, Ramadhan food packs, homeless food share, and more.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] }, colors: { brand: { 50: '#ecfdf5', 100: '#d1fae5', 200: '#a7f3d0', 300: '#6ee7b7', 400: '#34d399', 500: '#10b981', 600: '#059669', 700: '#047857', 800: '#065f46', 900: '#064e3b' } } } } }
+  </script>
+  <link rel="stylesheet" href="css/custom.css">
+</head>
+
+<body class="font-sans text-gray-700 bg-white antialiased">
+
+  <!-- Lightbox -->
+  <div id="lightbox" class="lightbox">
+    <button id="lightbox-close"
+      class="absolute top-6 right-6 z-10 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"
+      aria-label="Close"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+      </svg></button>
+    <button id="lightbox-prev"
+      class="absolute left-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"
+      aria-label="Previous"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7" />
+      </svg></button>
+    <button id="lightbox-next"
+      class="absolute right-4 top-1/2 -translate-y-1/2 z-10 w-12 h-12 bg-white/10 hover:bg-white/20 rounded-full flex items-center justify-center transition"
+      aria-label="Next"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg></button>
+    <img id="lightbox-img" src="" alt="Gallery image" class="rounded-2xl">
+  </div>
+
+  <!-- Mobile Overlay & Menu -->
+  <div id="mobile-overlay" class="hidden fixed inset-0 bg-black/50 z-40"></div>
+  <div id="mobile-menu" class="mobile-menu fixed top-0 left-0 w-72 h-full bg-white z-50 shadow-2xl flex flex-col">
+    <div class="flex items-center justify-between p-5 border-b border-gray-100">
+      <a href="#hero" class="text-2xl font-bold text-brand-800">DCD</a>
+      <button id="mobile-menu-close" class="p-2 rounded-lg hover:bg-gray-100" aria-label="Close menu"><svg
+          class="w-6 h-6 text-gray-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+        </svg></button>
+    </div>
+    <nav class="flex-1 p-5 space-y-1">
+      <a href="#hero"
+        class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand-700 transition">Home</a>
+      <a href="#about"
+        class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand-700 transition">About</a>
+      <a href="#services"
+        class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand-700 transition">Services</a>
+      <a href="#projects"
+        class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand-700 transition">Projects</a>
+      <a href="#gallery"
+        class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand-700 transition">Gallery</a>
+      <a href="#donate"
+        class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand-700 transition">Donate</a>
+      <a href="#contact"
+        class="block px-4 py-3 rounded-lg text-gray-600 hover:bg-gray-50 hover:text-brand-700 transition">Contact</a>
+    </nav>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header"
+    class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-gray-100 transition-shadow duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 lg:h-20">
+        <a href="#hero" class="flex items-center space-x-2">
+          <div class="w-10 h-10 bg-brand-700 rounded-xl flex items-center justify-center"><span
+              class="text-white font-bold text-lg">D</span></div>
+          <span class="text-xl font-bold text-gray-900">DCD</span>
+        </a>
+        <nav class="hidden lg:flex items-center space-x-1">
+          <a href="#hero"
+            class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition">Home</a>
+          <a href="#about"
+            class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition">About</a>
+          <a href="#services"
+            class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition">Services</a>
+          <a href="#projects"
+            class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition">Projects</a>
+          <a href="#gallery"
+            class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition">Gallery</a>
+          <a href="#donate"
+            class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition">Donate</a>
+          <a href="#contact"
+            class="nav-link px-4 py-2 rounded-lg text-sm font-medium text-gray-600 hover:text-brand-700 hover:bg-brand-50 transition">Contact</a>
+        </nav>
+        <div class="flex items-center space-x-3">
+          <a href="#donate"
+            class="hidden sm:inline-flex px-5 py-2.5 bg-brand-700 text-white text-sm font-semibold rounded-lg hover:bg-brand-800 transition shadow-md shadow-brand-700/20">Donate</a>
+          <button id="mobile-menu-btn" class="lg:hidden p-2 rounded-lg hover:bg-gray-100" aria-label="Open menu"><svg
+              class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+            </svg></button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ HERO ═══════════════ -->
+  <section id="hero" class="relative min-h-[90vh] flex items-center overflow-hidden">
+    <img src="images/hero-community.png" alt="Community volunteers"
+      class="absolute inset-0 w-full h-full object-cover hero-parallax">
+    <div class="absolute inset-0 hero-overlay"></div>
+    <div class="absolute inset-0 opacity-10"><svg class="w-full h-full" viewBox="0 0 1440 800" fill="none">
+        <circle cx="200" cy="400" r="300" fill="white" opacity="0.1" />
+        <circle cx="1200" cy="200" r="250" fill="white" opacity="0.08" />
+      </svg></div>
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="max-w-3xl">
+        <div
+          class="inline-flex items-center px-4 py-2 bg-white/15 backdrop-blur-sm rounded-full text-white/90 text-sm font-medium mb-8 fade-in-up">
+          <svg class="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20">
+            <path
+              d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" />
+          </svg>
+          100% Volunteer Driven
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-7xl font-extrabold text-white leading-tight mb-6 fade-in-up">Doncaster
+          Community Development</h1>
+        <p class="text-xl sm:text-2xl text-white/85 font-light leading-relaxed mb-10 max-w-2xl fade-in-up">Supporting
+          our community when they need it most</p>
+        <div class="flex flex-col sm:flex-row gap-4 fade-in-up">
+          <a href="#services"
+            class="inline-flex items-center justify-center px-8 py-4 bg-white text-brand-800 font-semibold rounded-xl hover:bg-gray-100 transition shadow-xl text-lg group">Learn
+            More<svg class="w-5 h-5 ml-2 group-hover:translate-x-1 transition-transform" fill="none"
+              stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg></a>
+          <a href="#donate"
+            class="inline-flex items-center justify-center px-8 py-4 bg-amber-400 text-gray-900 font-semibold rounded-xl hover:bg-amber-300 transition shadow-xl text-lg group">Donate
+            Now<svg class="w-5 h-5 ml-2 group-hover:scale-110 transition-transform" fill="currentColor"
+              viewBox="0 0 20 20">
+              <path
+                d="M3.172 5.172a4 4 0 015.656 0L10 6.343l1.172-1.171a4 4 0 115.656 5.656L10 17.657l-6.828-6.829a4 4 0 010-5.656z" />
+            </svg></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ ABOUT ═══════════════ -->
+  <section id="about" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-16 items-center">
+        <div class="fade-in-left">
+          <span class="inline-block px-3 py-1 bg-brand-100 text-brand-700 text-sm font-semibold rounded-full mb-4">About
+            Us</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-6">Helping Doncaster Together</h2>
+          <p class="text-lg text-gray-600 leading-relaxed mb-6">We're a volunteer-driven charity supporting local needs
+            — from funeral services to food packs during Ramadhan and beyond. Every penny donated goes directly to our
+            projects.</p>
+          <p class="text-lg text-gray-600 leading-relaxed mb-8">Our dedicated volunteers provide compassionate support
+            and practical help when the community needs it most.</p>
+          <div class="rounded-2xl overflow-hidden img-reveal"><img src="images/gallery-volunteers.png"
+              alt="Our volunteer team" class="w-full h-64 object-cover rounded-2xl"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-6 fade-in-right">
+          <div class="bg-brand-50 rounded-2xl p-8 text-center card-tilt">
+            <div class="text-5xl font-extrabold text-brand-700 mb-2 counter" data-target="100" data-suffix="%">0%</div>
+            <p class="text-gray-600 font-medium">Volunteer Driven</p>
+          </div>
+          <div class="bg-amber-50 rounded-2xl p-8 text-center card-tilt">
+            <div class="text-5xl font-extrabold text-amber-600 mb-2 counter" data-target="100" data-suffix="%">0%</div>
+            <p class="text-gray-600 font-medium">Donation Policy</p>
+          </div>
+          <div class="col-span-2 bg-gray-50 rounded-2xl p-8 relative">
+            <svg class="w-10 h-10 text-brand-200 absolute top-4 left-4" fill="currentColor" viewBox="0 0 24 24">
+              <path
+                d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10H14.017zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151C7.563 6.068 6 8.789 6 11h4v10H0z" />
+            </svg>
+            <p class="text-gray-700 italic leading-relaxed mt-6 ml-4">"Truly makes a difference to our community. Every
+              donation goes directly to those in need."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ SERVICES ═══════════════ -->
+  <section id="services" class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in-up">
+        <span class="inline-block px-3 py-1 bg-brand-100 text-brand-700 text-sm font-semibold rounded-full mb-4">What We
+          Do</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Our Services</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">Supporting Doncaster through food, care, emergency aid, and
+          community projects.</p>
+      </div>
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover fade-in-up stagger-1">
+          <div class="h-48 overflow-hidden"><img src="images/funeral-flowers.png" alt="Funeral service"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Funeral Service</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Compassionate support for families during difficult times
+              with dignity and respect.</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover fade-in-up stagger-2">
+          <div class="h-48 overflow-hidden"><img src="images/defibrillator.png" alt="Defibrillator project"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Defibrillator Projects</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Placing lifesaving devices across the community for
+              emergency response.</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover fade-in-up stagger-3">
+          <div class="h-48 overflow-hidden"><img src="images/food-packs.png" alt="Food packs"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Ramadhan Food Packs</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Providing nutritious food packs to families during the holy
+              month.</p>
+          </div>
+        </div>
+        <div
+          class="bg-white rounded-2xl overflow-hidden shadow-sm border border-gray-100 card-hover fade-in-up stagger-4">
+          <div class="h-48 overflow-hidden"><img src="images/homeless-meals.png" alt="Homeless support"
+              class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"></div>
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-gray-900 mb-2">Homeless Food Share</h3>
+            <p class="text-gray-600 text-sm leading-relaxed">Fresh, nutritious meals shared daily with those facing
+              homelessness.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ PROJECTS ═══════════════ -->
+  <section id="projects" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in-up">
+        <span
+          class="inline-block px-3 py-1 bg-brand-100 text-brand-700 text-sm font-semibold rounded-full mb-4">Projects</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Our Work in Action</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">From building community infrastructure to organising charity
+          events, we make a real difference.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Graveyard Project -->
+        <div class="group relative rounded-2xl overflow-hidden card-hover fade-in-left" style="min-height:340px">
+          <img src="images/graveyard-project.jpg" alt="Graveyard construction project"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+          <div class="relative p-10 flex flex-col justify-end h-full">
+            <h3 class="text-2xl font-bold text-white mb-3">Graveyard Project</h3>
+            <p class="text-white/80 leading-relaxed">Building dedicated community burial facilities for families in
+              Doncaster.</p>
+          </div>
+        </div>
+        <!-- Flood Relief -->
+        <div class="group relative rounded-2xl overflow-hidden card-hover fade-in-right" style="min-height:340px">
+          <img src="images/flood-relief.jpg" alt="Flood relief aerial view"
+            class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+          <div class="relative p-10 flex flex-col justify-end h-full">
+            <h3 class="text-2xl font-bold text-white mb-3">Flood Relief</h3>
+            <p class="text-white/80 leading-relaxed">Supporting Doncaster residents affected by flooding with aid and
+              emergency supplies.</p>
+          </div>
+        </div>
+        <!-- NADRA Surgery -->
+        <div class="group relative rounded-2xl overflow-hidden card-hover fade-in-left" style="min-height:340px">
+          <img src="images/nadra-surgery.jpg" alt="NADRA surgery event"
+            class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+          <div class="relative p-10 flex flex-col justify-end h-full">
+            <h3 class="text-2xl font-bold text-white mb-3">NADRA Surgery</h3>
+            <p class="text-white/80 leading-relaxed">Organising NADRA Pakistan surgeries at local venues for community
+              convenience.</p>
+          </div>
+        </div>
+        <!-- Charity Football Tournament -->
+        <div class="group relative rounded-2xl overflow-hidden card-hover fade-in-right" style="min-height:340px">
+          <img src="images/football-tournament.jpg" alt="Charity football tournament"
+            class="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-transparent"></div>
+          <div class="relative p-10 flex flex-col justify-end h-full">
+            <h3 class="text-2xl font-bold text-white mb-3">Charity Football Tournament</h3>
+            <p class="text-white/80 leading-relaxed">Nationwide 5-a-side tournaments raising funds for the graveyard
+              project.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ GALLERY ═══════════════ -->
+  <section id="gallery" class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in-up">
+        <span
+          class="inline-block px-3 py-1 bg-brand-100 text-brand-700 text-sm font-semibold rounded-full mb-4">Gallery</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Snapshots of Kindness</h2>
+        <p class="text-lg text-gray-600">Click any image to view full-screen. Use arrows or keyboard to navigate.</p>
+      </div>
+      <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+        <div class="gallery-item aspect-square fade-in-scale stagger-1" data-src="images/graveyard-project.jpg"><img
+            src="images/graveyard-project.jpg" alt="Graveyard construction" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+        <div class="gallery-item aspect-square fade-in-scale stagger-2" data-src="images/nadra-surgery.jpg"><img
+            src="images/nadra-surgery.jpg" alt="NADRA surgery event" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+        <div class="gallery-item aspect-square fade-in-scale stagger-3" data-src="images/football-tournament.jpg"><img
+            src="images/football-tournament.jpg" alt="Football tournament" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+        <div class="gallery-item aspect-square fade-in-scale stagger-4" data-src="images/flood-relief.jpg"><img
+            src="images/flood-relief.jpg" alt="Flood relief" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+        <div class="gallery-item aspect-square fade-in-scale stagger-1" data-src="images/hero-community.png"><img
+            src="images/hero-community.png" alt="Community volunteers" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+        <div class="gallery-item aspect-square fade-in-scale stagger-2" data-src="images/food-packs.png"><img
+            src="images/food-packs.png" alt="Food packs preparation" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+        <div class="gallery-item aspect-square fade-in-scale stagger-3" data-src="images/gallery-volunteers.png"><img
+            src="images/gallery-volunteers.png" alt="Volunteer team" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+        <div class="gallery-item aspect-square fade-in-scale stagger-4" data-src="images/gallery-ramadhan.png"><img
+            src="images/gallery-ramadhan.png" alt="Ramadhan iftar" class="rounded-xl">
+          <div class="gallery-icon"><svg class="w-6 h-6 text-white" fill="none" stroke="currentColor"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0zM10 7v3m0 0v3m0-3h3m-3 0H7" />
+            </svg></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ DONATE ═══════════════ -->
+  <section id="donate" class="py-20 lg:py-28 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in-up">
+        <span class="inline-block px-3 py-1 bg-amber-100 text-amber-700 text-sm font-semibold rounded-full mb-4">Support
+          Us</span>
+        <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Donate</h2>
+        <p class="text-lg text-gray-600 max-w-2xl mx-auto">100% Donation Policy — every penny goes directly to those in
+          need.</p>
+      </div>
+      <div class="grid md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+        <!-- Funeral Service Account -->
+        <div
+          class="bg-gradient-to-br from-brand-50 to-brand-100 rounded-2xl overflow-hidden border border-brand-200 card-hover fade-in-up stagger-1">
+          <div class="h-40 overflow-hidden"><img src="images/funeral-flowers.png" alt="Funeral service"
+              class="w-full h-full object-cover"></div>
+          <div class="p-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">Funeral Service Account</h3>
+            <div class="space-y-4">
+              <div class="bg-white rounded-xl p-4">
+                <p class="text-sm text-gray-500 mb-1">Account Name</p>
+                <p class="font-semibold text-gray-900">Doncaster Community Development</p>
+              </div>
+              <div class="bg-white rounded-xl p-4">
+                <p class="text-sm text-gray-500 mb-1">Sort Code</p>
+                <p class="font-semibold text-gray-900 font-mono">30-96-26</p>
+              </div>
+              <div class="bg-white rounded-xl p-4">
+                <p class="text-sm text-gray-500 mb-1">Account No</p>
+                <p class="font-semibold text-gray-900 font-mono">82545560</p>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- All Other DCD Projects -->
+        <div
+          class="bg-gradient-to-br from-amber-50 to-amber-100 rounded-2xl overflow-hidden border border-amber-200 card-hover fade-in-up stagger-2">
+          <div class="h-40 overflow-hidden"><img src="images/gallery-volunteers.png" alt="Other projects"
+              class="w-full h-full object-cover"></div>
+          <div class="p-8">
+            <h3 class="text-xl font-bold text-gray-900 mb-6">All Other DCD Projects</h3>
+            <div class="space-y-4">
+              <div class="bg-white rounded-xl p-4">
+                <p class="text-sm text-gray-500 mb-1">Account Name</p>
+                <p class="font-semibold text-gray-900">Doncaster Community Development</p>
+              </div>
+              <div class="bg-white rounded-xl p-4">
+                <p class="text-sm text-gray-500 mb-1">Sort Code</p>
+                <p class="font-semibold text-gray-900 font-mono">30-96-26</p>
+              </div>
+              <div class="bg-white rounded-xl p-4">
+                <p class="text-sm text-gray-500 mb-1">Account No</p>
+                <p class="font-semibold text-gray-900 font-mono">47363768</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ CONTACT ═══════════════ -->
+  <section id="contact" class="py-20 lg:py-28 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-2 gap-12 items-center">
+        <div class="fade-in-left">
+          <span
+            class="inline-block px-3 py-1 bg-brand-100 text-brand-700 text-sm font-semibold rounded-full mb-4">Contact</span>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">Get in Touch</h2>
+          <p class="text-lg text-gray-600 mb-8">We're here to listen, help, and connect you with our community projects.
+          </p>
+          <div class="space-y-4 mb-8">
+            <div class="flex items-center space-x-4 bg-white rounded-xl p-4 border border-gray-100">
+              <div
+                class="w-12 h-12 bg-brand-100 rounded-xl flex items-center justify-center shrink-0 relative pulse-ring text-brand-500">
+                <svg class="w-6 h-6 text-brand-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg></div>
+              <div>
+                <p class="text-sm text-gray-500">Email</p>
+                <p class="font-semibold text-gray-900">info@dcd-uk.com</p>
+              </div>
+            </div>
+            <div class="flex items-center space-x-4 bg-white rounded-xl p-4 border border-gray-100">
+              <div
+                class="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center shrink-0 relative pulse-ring text-amber-400">
+                <svg class="w-6 h-6 text-amber-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5"
+                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg></div>
+              <div>
+                <p class="text-sm text-gray-500">Phone</p>
+                <p class="font-semibold text-gray-900">01302 000000</p>
+              </div>
+            </div>
+          </div>
+          <div class="rounded-2xl overflow-hidden img-reveal"><img src="images/graveyard-project.jpg" alt="Our work"
+              class="w-full h-48 object-cover rounded-2xl"></div>
+        </div>
+        <div class="fade-in-right">
+          <div class="bg-white rounded-2xl p-10 border border-gray-100 shadow-sm">
+            <form class="space-y-6">
+              <div class="grid sm:grid-cols-2 gap-6">
+                <div><label class="block text-sm font-medium text-gray-700 mb-2">Your Name</label><input type="text"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition"
+                    placeholder="Your name"></div>
+                <div><label class="block text-sm font-medium text-gray-700 mb-2">Email</label><input type="email"
+                    class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition"
+                    placeholder="your@email.com"></div>
+              </div>
+              <div><label class="block text-sm font-medium text-gray-700 mb-2">Message</label><textarea rows="4"
+                  class="w-full px-4 py-3 rounded-xl border border-gray-200 focus:ring-2 focus:ring-brand-500 focus:border-transparent outline-none transition resize-none"
+                  placeholder="How can we help?"></textarea></div>
+              <button type="submit"
+                class="w-full px-8 py-4 bg-brand-700 text-white font-semibold rounded-xl hover:bg-brand-800 transition shadow-lg shadow-brand-700/20">Send
+                Message</button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════ FOOTER ═══════════════ -->
+  <footer class="bg-gray-900 text-gray-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+      <div class="grid md:grid-cols-3 gap-12">
+        <div>
+          <div class="flex items-center space-x-2 mb-4">
+            <div class="w-9 h-9 bg-brand-600 rounded-lg flex items-center justify-center"><span
+                class="text-white font-bold">D</span></div><span class="text-lg font-bold text-white">DCD</span>
+          </div>
+          <p class="text-gray-400 text-sm leading-relaxed">Your support keeps our community projects alive. 100%
+            volunteer-driven, 100% donation policy.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Quick Links</h4>
+          <ul class="space-y-3 text-sm">
+            <li><a href="#about" class="hover:text-white transition">About us</a></li>
+            <li><a href="#services" class="hover:text-white transition">Services</a></li>
+            <li><a href="#projects" class="hover:text-white transition">Projects</a></li>
+            <li><a href="#gallery" class="hover:text-white transition">Gallery</a></li>
+            <li><a href="#donate" class="hover:text-white transition">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-4">Connect</h4>
+          <ul class="space-y-3 text-sm">
+            <li class="flex items-center space-x-2"><svg class="w-4 h-4 text-brand-400" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg><span>info@dcd-uk.com</span></li>
+            <li class="flex items-center space-x-2"><svg class="w-4 h-4 text-brand-400" fill="none"
+                stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                  d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg><span>01302 000000</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="border-t border-gray-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <p class="text-center text-sm text-gray-500">&copy; 2026 Doncaster Community Development. All rights reserved.
+        </p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+
+</html>
